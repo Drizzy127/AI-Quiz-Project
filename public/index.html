@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Quiz App — Sign In / Sign Up</title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<main class="auth-container">
+    <div class="card">
+        <h1>AI Quiz Studio</h1>
+        <p class="subtitle">Sign in or create an account to generate custom quizzes.</p>
+
+        <div class="tabs">
+            <button id="loginTab" class="tab active" type="button">Sign In</button>
+            <button id="signupTab" class="tab" type="button">Sign Up</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+            <label>
+                Username
+                <input type="text" id="loginUsername" required autocomplete="username" />
+            </label>
+            <label>
+                Password
+                <input type="password" id="loginPassword" required autocomplete="current-password" />
+            </label>
+            <button type="submit" class="btn primary">Sign In</button>
+            <p class="hint">Test account: <strong>test</strong> / <strong>test</strong></p>
+        </form>
+
+        <form id="signupForm" class="auth-form hidden">
+            <label>
+                Username
+                <input type="text" id="signupUsername" required autocomplete="username" />
+            </label>
+            <label>
+                Email
+                <input type="email" id="signupEmail" required autocomplete="email" />
+            </label>
+            <label>
+                Password
+                <input type="password" id="signupPassword" required autocomplete="new-password" />
+            </label>
+            <button type="submit" class="btn primary">Create Account</button>
+        </form>
+
+        <p id="authMessage" class="message" role="alert"></p>
+    </div>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

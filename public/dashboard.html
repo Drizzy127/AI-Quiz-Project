@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Quiz Studio — Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">AI Quiz Studio</div>
+    <div class="user-controls">
+        <span id="currentUser" class="badge"></span>
+        <button id="logoutBtn" class="btn secondary" type="button">Log Out</button>
+    </div>
+</header>
+
+<main class="dashboard-grid">
+    <section class="card">
+        <h2>Generate a Quiz</h2>
+        <form id="quizConfigForm" class="stack">
+            <label>
+                Topic or Study Notes
+                <input type="text" id="topicInput" placeholder="e.g., TCP vs UDP, Big-O Notation, French Revolution" required />
+            </label>
+            <div class="row">
+                <label>
+                    Difficulty
+                    <select id="difficultySelect">
+                        <option value="Easy">Easy</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </label>
+                <label>
+                    Questions
+                    <select id="numQuestionsSelect">
+                        <option value="3">3</option>
+                        <option value="5" selected>5</option>
+                        <option value="8">8</option>
+                    </select>
+                </label>
+            </div>
+            <button id="generateBtn" type="submit" class="btn primary">Generate Quiz</button>
+        </form>
+        <p id="dashMessage" class="message"></p>
+
+        <div id="quizArea" class="quiz-area hidden">
+            <hr />
+            <h3 id="activeQuizTitle"></h3>
+            <form id="activeQuizForm" class="stack"></form>
+            <button id="submitQuizBtn" type="button" class="btn primary">Submit Answers</button>
+            <div id="scoreSummary" class="score-box hidden"></div>
+        </div>
+    </section>
+
+    <aside class="card">
+        <h2>Past Results</h2>
+        <div id="historyList" class="history-list">
+            <p class="muted">Loading history...</p>
+        </div>
+    </aside>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

@@ -11,7 +11,7 @@ import { readFileSync } from 'fs';
 
 dotenv.config();
 
-// Initialize Firebase Admin
+
 const serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT
     ? JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)
     : JSON.parse(readFileSync('./serviceAccountKey.json', 'utf8'));
@@ -21,7 +21,7 @@ admin.initializeApp({
 });
 const db = getFirestore();
 
-// Initialize Gemini SDK (reads GEMINI_API_KEY from .env automatically)
+
 const ai = new GoogleGenAI({});
 
 const app = express();
@@ -34,7 +34,7 @@ app.use(session({
     cookie: { httpOnly: true, maxAge: 1000 * 60 * 60 * 24 }
 }));
 
-// Seed required test/test account if it does not exist
+
 async function ensureTestUser() {
     const userRef = db.collection('users').doc('test');
     const doc = await userRef.get();
@@ -51,7 +51,7 @@ async function ensureTestUser() {
 }
 ensureTestUser().catch(console.error);
 
-// Middleware to protect authenticated routes
+
 function requireAuth(req, res, next) {
     if (!req.session.username) {
         return res.status(401).json({ error: 'Unauthorized. Please log in.' });
@@ -59,7 +59,7 @@ function requireAuth(req, res, next) {
     next();
 }
 
-// Sign Up
+
 app.post('/api/signup', async (req, res) => {
     try {
         const { username, email, password } = req.body;
@@ -89,7 +89,7 @@ app.post('/api/signup', async (req, res) => {
     }
 });
 
-// Sign In
+
 app.post('/api/login', async (req, res) => {
     try {
         const { username, password } = req.body;
@@ -116,7 +116,7 @@ app.post('/api/login', async (req, res) => {
     }
 });
 
-// Check current session & Logout
+
 app.get('/api/me', (req, res) => {
     if (!req.session.username) return res.status(401).json({ loggedIn: false });
     res.json({ loggedIn: true, username: req.session.username });
@@ -126,7 +126,7 @@ app.post('/api/logout', (req, res) => {
     req.session.destroy(() => res.json({ ok: true }));
 });
 
-// Generate Quiz via Gemini API (Structured JSON Output)
+
 app.post('/api/generate-quiz', requireAuth, async (req, res) => {
     try {
         const { topic, difficulty = 'Medium', numQuestions = 5 } = req.body;
@@ -171,7 +171,7 @@ app.post('/api/generate-quiz', requireAuth, async (req, res) => {
     }
 });
 
-// Save completed quiz result to Firestore
+
 app.post('/api/save-result', requireAuth, async (req, res) => {
     try {
         const { topic, difficulty, score, total, questions } = req.body;
@@ -191,7 +191,7 @@ app.post('/api/save-result', requireAuth, async (req, res) => {
     }
 });
 
-// Fetch user's past quiz results
+
 app.get('/api/history', requireAuth, async (req, res) => {
     try {
         const snapshot = await db

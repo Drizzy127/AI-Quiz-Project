@@ -6,7 +6,7 @@ function showMessage(el, text, isError = false) {
     el.classList.toggle('error', isError);
 }
 
-// --- Auth Page Logic ---
+
 if (!isDashboard) {
     const loginTab = document.getElementById('loginTab');
     const signupTab = document.getElementById('signupTab');
@@ -64,7 +64,7 @@ if (!isDashboard) {
     });
 }
 
-// --- Dashboard Page Logic ---
+
 if (isDashboard) {
     const currentUserEl = document.getElementById('currentUser');
     const logoutBtn = document.getElementById('logoutBtn');
